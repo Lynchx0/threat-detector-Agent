@@ -1,0 +1,18 @@
+services:
+  detector:
+    build: .
+    image: coding-agent-threat-detector:latest
+    container_name: coding-agent-threat-detector
+    ports:
+      - "8080:8080"
+    environment:
+      - LOG_FILE=/app/data/sample_logs.ndjson
+      - QUARANTINE_DIR=/app/quarantine
+    volumes:
+      - ./data:/app/data:ro
+      - ./quarantine:/app/quarantine
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
